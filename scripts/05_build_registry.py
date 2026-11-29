@@ -253,8 +253,8 @@ write("manifest", {
         "not_available": "Could not be computed or the data could not be obtained",
         "not_applicable": "The test does not apply to the selected specification"},
     "models": [{"model_id": k, "description": v, "status": status_for(k),
-                "eviews_program": {"OLS_LEVELS": "eviews/03_ols.prg", "ARDL_MAIN": "eviews/04_ardl.prg",
-                                   "NARDL_MAIN": "eviews/05_nardl.prg", "ROBUSTNESS": "eviews/06_robustness.prg"}[k]}
+                "eviews_program": {"OLS_LEVELS": "eviews/extended/03_ols.prg", "ARDL_MAIN": "eviews/extended/04_ardl.prg",
+                                   "NARDL_MAIN": "eviews/extended/05_nardl.prg", "ROBUSTNESS": "eviews/extended/06_robustness.prg"}[k]}
                for k, v in models.items()],
     "files": files,
     "eviews_verification": ver,

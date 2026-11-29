@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "research" / "outputs"
-EV = ROOT / "eviews"
+EV = ROOT / "eviews" / "extended"
 EV.mkdir(exist_ok=True)
 (EV / "output").mkdir(exist_ok=True)
 SEAS = " ".join(f"seas{m:02d}" for m in range(1, 12))
@@ -127,7 +127,7 @@ files["01_import.prg"] = HEADER.format(name="01_import") + """
 %path = @runpath
 cd %path
 wfcreate(wf=falling_rupee, page=monthly) m 2015m01 2025m12
-import(page=monthly) "..\\data\\processed\\estimation_sample.xlsx" range="data" colhead=1 @freq m 2015m01 @smpl @all
+import(page=monthly) "..\\..\\data\\processed\\estimation_sample.xlsx" range="data" colhead=1 @freq m 2015m01 @smpl @all
 ' sanity checks: N = 132, partial sums reconstruct ln EXR
 series chk_ps = lexr - (@elem(lexr, "2015m01") + lexr_pos + lexr_neg)
 scalar chk_ps_max = @max(@abs(chk_ps))
@@ -229,4 +229,4 @@ wfsave falling_rupee.wf1
 """
 for name, txt in files.items():
     (EV / name).write_text(txt, encoding="utf-8")
-    print("  eviews/" + name)
+    print("  eviews/extended/" + name)

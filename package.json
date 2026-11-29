@@ -2,7 +2,22 @@
   "name": "the-price-of-a-falling-rupee",
   "version": "1.0.0",
   "private": true,
-  "description": "An econometric investigation of exchange-rate depreciation, international food prices and food inflation in Pakistan (2015–2025).",
+  "description": "The Price of a Falling Rupee — academic research project (Macroeconomics, final semester): exchange-rate depreciation, world food prices and food inflation in Pakistan, 2015–2025.",
+  "keywords": [
+    "academic-project",
+    "macroeconomics",
+    "econometrics",
+    "pakistan",
+    "food-inflation",
+    "exchange-rate",
+    "regression"
+  ],
+  "homepage": "https://the-price-of-a-falling-rupee.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ruufaayl/fallingrupee.git"
+  },
+  "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "build": "npm run validate && next build",

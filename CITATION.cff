@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "This is an academic research project. If you refer to it, please cite it as below."
+type: software
+title: "The Price of a Falling Rupee: Exchange-Rate Depreciation, World Food Prices and Food Inflation in Pakistan, 2015–2025"
+abstract: >-
+  Academic research project (Macroeconomics, final semester). Using 132 monthly observations from the Pakistan Bureau of
+  Statistics, the World Bank, the FAO and the IMF, an OLS regression of monthly food inflation on lagged rupee depreciation,
+  world food inflation, fuel-and-transport inflation and lagged food inflation finds that a 1% depreciation is followed by
+  food prices about 0.27% higher the next month (p = 0.007). The model passes standard diagnostic tests.
+authors:
+  - name: "Macroeconomics final-semester research group"
+date-released: "2026-11-29"
+url: "https://the-price-of-a-falling-rupee.vercel.app"
+repository-code: "https://github.com/ruufaayl/fallingrupee"
+keywords:
+  - Pakistan
+  - food inflation
+  - exchange rate
+  - rupee depreciation
+  - OLS regression
+  - macroeconomics
+  - academic project
+license: MIT

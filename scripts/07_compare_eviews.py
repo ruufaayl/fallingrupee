@@ -1,7 +1,7 @@
 """
 07_compare_eviews.py — mark results as EViews-verified.
 
-After running eviews/00_master.prg in EViews, the folder eviews/output/ contains CSV coefficient tables
+After running eviews/extended/00_master.prg in EViews, the folder eviews/extended/output/ contains CSV coefficient tables
 (ols.csv, ardl_main_cec.csv, ardl_main_lev.csv, nardl_main_cec.csv, nardl_main_lev.csv). This script re-fits the
 same equations in Python and compares every coefficient and standard error. If all agree within tolerance, the model
 is recorded as verified in research/eviews_verification.json; scripts/05_build_registry.py then propagates the
@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import ardl_engine as E  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-EVO = ROOT / "eviews" / "output"
+EVO = ROOT / "eviews" / "extended" / "output"
 VER = ROOT / "research" / "eviews_verification.json"
 RTOL, ATOL = 1e-4, 1e-7
 
@@ -37,7 +37,7 @@ out = json.loads(VER.read_text()) if VER.exists() else {"models": {}}
 def compare(model_id, py_params, py_se, csv):
     path = EVO / csv
     if not path.exists():
-        print(f"[missing] {csv} — run eviews/00_master.prg first")
+        print(f"[missing] {csv} — run eviews/extended/00_master.prg first")
         return None
     ev = pd.read_csv(path)
     ok = len(ev) == len(py_params)

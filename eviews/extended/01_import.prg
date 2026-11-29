@@ -8,7 +8,7 @@
 %path = @runpath
 cd %path
 wfcreate(wf=falling_rupee, page=monthly) m 2015m01 2025m12
-import(page=monthly) "..\data\processed\estimation_sample.xlsx" range="data" colhead=1 @freq m 2015m01 @smpl @all
+import(page=monthly) "..\..\data\processed\estimation_sample.xlsx" range="data" colhead=1 @freq m 2015m01 @smpl @all
 ' sanity checks: N = 132, partial sums reconstruct ln EXR
 series chk_ps = lexr - (@elem(lexr, "2015m01") + lexr_pos + lexr_neg)
 scalar chk_ps_max = @max(@abs(chk_ps))
